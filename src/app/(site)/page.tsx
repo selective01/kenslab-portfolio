@@ -1,5 +1,7 @@
-import { getExperiences, getProfile, getProjects, getSkills, getSocialLinks, getStats } from "@/lib/content";
+import { getSiteSettings, getExperiences, getProfile, getProjects, getSkills, getSocialLinks, getStats } from "@/lib/content";
 import { FALLBACK_PROFILE } from "@/lib/fallback";
+import { getContributions } from "@/lib/github";
+import { GithubActivity } from "@/components/site/GithubActivity";
 import { ExperienceSlider } from "@/components/site/ExperienceSlider";
 import { Hero } from "@/components/site/Hero";
 import { SelectedProjects } from "@/components/site/SelectedProjects";
@@ -8,12 +10,14 @@ import { StatsRow } from "@/components/site/StatsRow";
 import { TechStack } from "@/components/site/TechStack";
 
 export default async function Home() {
-  const [profile, skills, socials, stats, experiences, featured] = await Promise.all([
-    getProfile(), getSkills(), getSocialLinks(), getStats(), getExperiences(), getProjects({ featuredOnly: true }),
+  const [profile, skills, socials, stats, experiences, featured, settings] = await Promise.all([
+    getProfile(), getSkills(), getSocialLinks(), getStats(), getExperiences(), getProjects({ featuredOnly: true }), getSiteSettings(),
   ]);
   const p = profile ?? FALLBACK_PROFILE;
   const name = p.full_name.split(" ")[0] || "Kenechukwu";
   const roles = p.typed_roles.length ? p.typed_roles : [p.role];
+  const githubUser = settings?.github_username || githubFromSocials(socials.map((s) => s.url));
+  const contributions = await getContributions(githubUser);
   const chips = skills.filter((s) => s.featured).map((s) => s.name);
 
   return (
@@ -53,6 +57,12 @@ export default async function Home() {
       </section>
       <ExperienceSlider experiences={experiences} />
       <SelectedProjects projects={featured} />
+      <GithubActivity username={githubUser} data={contributions} />
     </main>
   );
+}
+
+function githubFromSocials(urls: string[]) {
+  const url = urls.find((u) => /github\.com\//i.test(u));
+  return url?.match(/github\.com\/([^/?#]+)/i)?.[1] ?? "";
 }

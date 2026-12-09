@@ -41,3 +41,7 @@ Every admin save calls `updateTag("content")`, so changes show on the live site 
 6. GitHub contributions and contact footer
 7. Admin editors for every section, image uploads, messages inbox
 8. Load remaining content, mobile polish, deploy
+
+## GitHub activity graph
+
+The homepage graph reads your public GitHub contributions (username from Site settings, or your GitHub social link) and refreshes every hour. For exact counts that include private work, add `GITHUB_TOKEN` (a token with no scopes) to `.env.local` and Vercel.
