@@ -8,7 +8,22 @@ import { MenuOverlay, type MenuContact } from "./MenuOverlay";
 
 export function SiteHeader({ contact }: { contact: MenuContact }) {
   const [open, setOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
   const lenis = useLenis();
+
+  // On phones the logo overlaps body text, so tuck it away while scrolling down
+  // and bring it back as soon as the visitor scrolls up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setTucked(y > 120 && y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Freeze page scroll while the menu is open, and close it with Escape.
   useEffect(() => {
@@ -26,7 +41,9 @@ export function SiteHeader({ contact }: { contact: MenuContact }) {
       <Link
         href="/#top"
         aria-label="KensLab, back to top"
-        className="fixed left-5 top-[1.6rem] z-50 display text-lg md:left-10 md:text-xl text-paper mix-blend-difference"
+        className={`fixed left-5 top-[1.6rem] z-50 display text-lg md:left-10 md:text-xl text-paper mix-blend-difference transition-[opacity,translate] duration-300 ${
+          tucked && !open ? "max-md:pointer-events-none max-md:-translate-y-3 max-md:opacity-0" : ""
+        }`}
       >
         KensLab
       </Link>
