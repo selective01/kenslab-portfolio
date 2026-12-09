@@ -27,7 +27,8 @@ export function SelectedProjects({ projects }: { projects: Project[] }) {
       <ol className="relative flex flex-col">
         {projects.map((p, i) => (
           <li key={p.id} className="border-t border-line py-10 md:py-14">
-            <Reveal className={`grid items-center gap-8 md:grid-cols-2 md:gap-14 ${i % 2 ? "md:[&>*:first-child]:order-last" : ""}`}>
+            <div className={`grid items-center gap-8 md:grid-cols-2 md:gap-14 ${i % 2 ? "md:[&>*:first-child]:order-last" : ""}`}>
+              <Reveal from={i % 2 ? "right" : "left"}>
               <Link href={`/projects/${p.slug}`} className="group relative block aspect-[16/10] overflow-hidden bg-ink" aria-label={`${p.title} case study`}>
                 {p.cover_url && (
                   <Image
@@ -40,8 +41,9 @@ export function SelectedProjects({ projects }: { projects: Project[] }) {
                 )}
                 <span className="absolute right-4 bottom-4 grid size-12 place-items-center bg-ember text-ink opacity-0 transition duration-300 group-hover:opacity-100">→</span>
               </Link>
+              </Reveal>
 
-              <div className="flex flex-col gap-5">
+              <Reveal from={i % 2 ? "left" : "right"} delay={0.12} className="flex flex-col gap-5">
                 <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
                   <span className="font-mono text-ember">{String(i + 1).padStart(2, "0")}</span>
                   {[p.category, p.year].filter(Boolean).join(" · ")}
@@ -73,8 +75,8 @@ export function SelectedProjects({ projects }: { projects: Project[] }) {
                     <a href={p.live_url} target="_blank" rel="noreferrer" className="text-ink-muted hover:text-ember">Live site ↗</a>
                   )}
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </li>
         ))}
       </ol>
