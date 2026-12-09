@@ -3,6 +3,9 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { adminContext, countRows, listMessages } from "@/lib/admin/data";
 import { SECTIONS } from "@/lib/admin/sections";
 
+// Admin pages wait for the signed-in session and live data; there is no static shell to show first.
+export const instant = false;
+
 export default async function AdminHome() {
   const ctx = await adminContext();
   const [messages, counts] = await Promise.all([

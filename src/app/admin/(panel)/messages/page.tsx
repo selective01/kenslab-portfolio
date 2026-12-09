@@ -3,6 +3,9 @@ import { PageHeader } from "@/components/admin/PageHeader";
 import { deleteMessage, setMessageRead } from "@/app/admin/content-actions";
 import { adminContext, listMessages } from "@/lib/admin/data";
 
+// Admin pages wait for the signed-in session and live data; there is no static shell to show first.
+export const instant = false;
+
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 export default async function MessagesPage() {
