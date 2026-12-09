@@ -1,5 +1,5 @@
 // Starter content used until Supabase is connected (mirrors supabase/seed.sql).
-import type { Profile, Skill, SocialLink, Stat } from "@/types/content";
+import type { Experience, Profile, Skill, SocialLink, Stat } from "@/types/content";
 
 export const FALLBACK_PROFILE: Profile = {
   full_name: "Kenechukwu Emmanuel Obaji",
@@ -47,4 +47,32 @@ export const FALLBACK_STATS: Stat[] = [
   { id: "y", label: "Years building", value: 3, suffix: "+", sort: 2 },
   { id: "g", label: "Payment gateways", value: 3, suffix: "", sort: 3 },
   { id: "r", label: "Remote ready", value: 100, suffix: "%", sort: 4 },
+];
+
+export const FALLBACK_EXPERIENCES: Experience[] = [
+  {
+    id: "pulse", role: "Frontend Engineering Lead", company: "Pulse", company_url: "https://pulse-org.pages.dev/",
+    location: "Remote · Founding team", start_date: "2026-06-01", end_date: null,
+    summary: "Founding-team member with sole ownership of Pulse's public site, an AI platform governing electrical grids in real time.",
+    highlights: [
+      "Migrated the site from an early Figma/Vite mockup to production Next.js, TypeScript and Tailwind v4",
+      "Set up the component architecture, design tokens and animation conventions from scratch",
+      "Built a scroll-driven reactor visualization, video gallery and forecasting section",
+      "Worked directly with the CEO and CTO on copy, brand and design sign-off",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS v4", "GSAP", "Lenis"],
+    images: ["/images/projects/pulse.webp"], published: true, sort: 1,
+  },
+  {
+    id: "faforlife", role: "Full-Stack Developer", company: "Faforlife", company_url: "https://healthconvat.com/",
+    location: "Remote", start_date: "2025-01-01", end_date: null,
+    summary: "Builds and runs the brand's digital product platform, plus technical/admin support and social content.",
+    highlights: [
+      "Built a 15-product Next.js platform with a central data layer for fast launches",
+      "Created the order pipeline with EmailJS templates and a WhatsApp deep-link CTA",
+      "Raised Lighthouse performance from 68 to 80+ and set up CI/CD with GitHub Actions",
+    ],
+    stack: ["Next.js", "TypeScript", "EmailJS", "Docker", "GitHub Actions"],
+    images: ["/images/projects/healthconvat.webp"], published: true, sort: 2,
+  },
 ];

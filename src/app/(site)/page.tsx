@@ -1,12 +1,15 @@
-import { getProfile, getSkills, getSocialLinks, getStats } from "@/lib/content";
+import { getExperiences, getProfile, getSkills, getSocialLinks, getStats } from "@/lib/content";
 import { FALLBACK_PROFILE } from "@/lib/fallback";
+import { ExperienceSlider } from "@/components/site/ExperienceSlider";
 import { Hero } from "@/components/site/Hero";
 import { IntroReveal } from "@/components/site/IntroReveal";
 import { StatsRow } from "@/components/site/StatsRow";
 import { TechStack } from "@/components/site/TechStack";
 
 export default async function Home() {
-  const [profile, skills, socials, stats] = await Promise.all([getProfile(), getSkills(), getSocialLinks(), getStats()]);
+  const [profile, skills, socials, stats, experiences] = await Promise.all([
+    getProfile(), getSkills(), getSocialLinks(), getStats(), getExperiences(),
+  ]);
   const p = profile ?? FALLBACK_PROFILE;
   const name = p.full_name.split(" ")[0] || "Kenechukwu";
   const roles = p.typed_roles.length ? p.typed_roles : [p.role];
@@ -47,6 +50,7 @@ export default async function Home() {
           <TechStack skills={skills} />
         </div>
       </section>
+      <ExperienceSlider experiences={experiences} />
     </main>
   );
 }
