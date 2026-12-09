@@ -29,8 +29,11 @@ html {
 }
 
 @layer components {
+  .admin-input {
+    @apply w-full border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none transition placeholder:text-ash focus:border-ink;
+  }
   .field {
-    @apply w-full rounded-lg border border-line bg-white/70 px-3.5 py-2.5 text-ink outline-none transition focus:border-ink;
+    @apply w-full border border-line bg-white/70 px-3.5 py-2.5 text-ink outline-none transition focus:border-ink;
   }
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-ember disabled:opacity-60;

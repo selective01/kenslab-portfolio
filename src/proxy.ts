@@ -6,6 +6,8 @@ import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from "@/lib/sup
 export async function proxy(request: NextRequest) {
   const isLogin = request.nextUrl.pathname === "/admin/login";
   if (!isSupabaseConfigured) {
+    // Local preview of the admin before Supabase is connected (see lib/admin/data.ts).
+    if (process.env.NODE_ENV !== "production") return NextResponse.next();
     return isLogin ? NextResponse.next() : NextResponse.redirect(new URL("/admin/login", request.url));
   }
 

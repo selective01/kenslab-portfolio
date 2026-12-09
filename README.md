@@ -45,3 +45,12 @@ Every admin save calls `updateTag("content")`, so changes show on the live site 
 ## GitHub activity graph
 
 The homepage graph reads your public GitHub contributions (username from Site settings, or your GitHub social link) and refreshes every hour. For exact counts that include private work, add `GITHUB_TOKEN` (a token with no scopes) to `.env.local` and Vercel.
+
+## Admin panel
+
+Go to `/admin`. Every editable section is described in `src/lib/admin/sections.ts`. The list pages, forms and save logic are all built from that file.
+
+- Before Supabase is connected, `npm run dev` opens the admin in **preview mode**: you can see the built-in content, but saving is turned off. The live site always needs a real sign-in.
+- Images and your CV upload straight to the Supabase `media` bucket. Uploads are limited to 10 MB each.
+- Saving updates the live site right away (the `content` cache tag).
+- Contact form messages show under **Messages**, where you can mark them read, delete them, or reply by email.
