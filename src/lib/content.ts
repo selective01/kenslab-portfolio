@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { FALLBACK_PROFILE, FALLBACK_SKILLS, FALLBACK_SOCIALS } from "@/lib/fallback";
+import { FALLBACK_PROFILE, FALLBACK_SKILLS, FALLBACK_SOCIALS, FALLBACK_STATS } from "@/lib/fallback";
 import type {
   Experience, Faq, Profile, Project, Service, SiteSettings, Skill, SocialLink, Stat, Testimonial,
 } from "@/types/content";
@@ -57,6 +57,7 @@ export async function getStats() {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
+  if (!isSupabaseConfigured) return FALLBACK_STATS;
   return list<Stat>("stats");
 }
 

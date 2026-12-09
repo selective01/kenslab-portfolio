@@ -1,21 +1,12 @@
-import { getProfile, getSkills, getSocialLinks } from "@/lib/content";
+import { getProfile, getSkills, getSocialLinks, getStats } from "@/lib/content";
 import { FALLBACK_PROFILE } from "@/lib/fallback";
 import { Hero } from "@/components/site/Hero";
-
-function Highlighted({ text, phrases }: { text: string; phrases: string[] }) {
-  if (!phrases.length) return <>{text}</>;
-  const pattern = new RegExp(`(${phrases.map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
-  return (
-    <>
-      {text.split(pattern).map((part, i) =>
-        phrases.includes(part) ? <span key={i} className="text-ember">{part}</span> : <span key={i}>{part}</span>,
-      )}
-    </>
-  );
-}
+import { IntroReveal } from "@/components/site/IntroReveal";
+import { StatsRow } from "@/components/site/StatsRow";
+import { TechStack } from "@/components/site/TechStack";
 
 export default async function Home() {
-  const [profile, skills, socials] = await Promise.all([getProfile(), getSkills(), getSocialLinks()]);
+  const [profile, skills, socials, stats] = await Promise.all([getProfile(), getSkills(), getSocialLinks(), getStats()]);
   const p = profile ?? FALLBACK_PROFILE;
   const name = p.full_name.split(" ")[0] || "Kenechukwu";
   const roles = p.typed_roles.length ? p.typed_roles : [p.role];
@@ -34,7 +25,7 @@ export default async function Home() {
         socials={socials.map(({ label, url }) => ({ label, url }))}
       />
 
-      {/* ── Stack marquee (refined in Stage 3) ── */}
+      {/* ── Stack marquee ── */}
       <div className="overflow-hidden bg-ember py-3.5 -rotate-1 scale-[1.02]">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...chips, ...chips].map((c, i) => (
@@ -43,12 +34,18 @@ export default async function Home() {
         </div>
       </div>
 
-      {/* ── Intro statement (scroll reveal in Stage 3) ── */}
-      <section id="about" className="relative overflow-hidden bg-ink px-5 py-20 md:px-10 md:py-28">
-        <span aria-hidden className="display pointer-events-none absolute -bottom-[2vw] left-0 text-[18vw] text-paper/[0.04]">About</span>
-        <p className="relative max-w-6xl font-display font-extrabold text-3xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-paper">
-          <Highlighted text={p.intro} phrases={p.intro_highlights} />
+      {/* ── About: intro reveal, stats, tech stack ── */}
+      <section id="about" className="relative overflow-hidden bg-ink px-5 pt-20 pb-16 md:px-10 md:pt-28 md:pb-24">
+        <span aria-hidden className="display pointer-events-none absolute top-[38%] -left-[1vw] text-[18vw] text-paper/[0.035] select-none">About</span>
+        <p className="relative mb-8 text-[11px] uppercase tracking-[0.18em] text-ash">
+          <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
+          About me
         </p>
+        <IntroReveal text={p.intro} highlights={p.intro_highlights} />
+        <div className="relative mt-16 md:mt-24 flex flex-col gap-14">
+          <StatsRow stats={stats} />
+          <TechStack skills={skills} />
+        </div>
       </section>
     </main>
   );

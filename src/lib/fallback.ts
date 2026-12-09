@@ -1,5 +1,5 @@
 // Starter content used until Supabase is connected (mirrors supabase/seed.sql).
-import type { Profile, Skill, SocialLink } from "@/types/content";
+import type { Profile, Skill, SocialLink, Stat } from "@/types/content";
 
 export const FALLBACK_PROFILE: Profile = {
   full_name: "Kenechukwu Emmanuel Obaji",
@@ -27,6 +27,24 @@ export const FALLBACK_SOCIALS: SocialLink[] = [
   { id: "ig", label: "Instagram", url: "https://www.instagram.com/kceecollect01", icon: "instagram", sort: 4 },
 ];
 
-export const FALLBACK_SKILLS: Skill[] = [
-  "Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL", "Supabase", "MongoDB", "OpenAI GPT-4", "Paystack",
-].map((name, i) => ({ id: name, name, category: "", icon: "", featured: true, sort: i }));
+const SKILL_ROWS: [string, string, boolean][] = [
+  ["React", "Frontend", true], ["Next.js", "Frontend", true], ["TypeScript", "Frontend", true], ["JavaScript", "Frontend", false],
+  ["Tailwind CSS", "Frontend", true], ["Zustand", "Frontend", false],
+  ["Node.js", "Backend", true], ["Express.js", "Backend", false], ["REST APIs", "Backend", false], ["JWT Auth", "Backend", false], ["WebSockets", "Backend", false],
+  ["PostgreSQL", "Databases", true], ["Supabase", "Databases", true], ["MongoDB", "Databases", true], ["MySQL", "Databases", false], ["Redis", "Databases", false],
+  ["OpenAI GPT-4", "AI", true], ["Claude API", "AI", false],
+  ["Flutterwave", "Payments", false], ["Paystack", "Payments", true], ["Stripe", "Payments", false], ["NOWPayments", "Payments", false],
+  ["Vercel", "DevOps", false], ["AWS", "DevOps", false], ["Docker", "DevOps", false], ["GitHub Actions", "DevOps", false], ["Cloudflare", "DevOps", false],
+  ["Git", "Tools", false], ["Postman", "Tools", false], ["Figma", "Tools", false],
+];
+
+export const FALLBACK_SKILLS: Skill[] = SKILL_ROWS.map(([name, category, featured], i) => ({
+  id: name, name, category, icon: "", featured, sort: i,
+}));
+
+export const FALLBACK_STATS: Stat[] = [
+  { id: "p", label: "Projects shipped", value: 20, suffix: "+", sort: 1 },
+  { id: "y", label: "Years building", value: 3, suffix: "+", sort: 2 },
+  { id: "g", label: "Payment gateways", value: 3, suffix: "", sort: 3 },
+  { id: "r", label: "Remote ready", value: 100, suffix: "%", sort: 4 },
+];
