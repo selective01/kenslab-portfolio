@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { FALLBACK_PROFILE, FALLBACK_SKILLS, FALLBACK_SOCIALS } from "@/lib/fallback";
 import type {
   Experience, Faq, Profile, Project, Service, SiteSettings, Skill, SocialLink, Stat, Testimonial,
 } from "@/types/content";
@@ -33,6 +34,7 @@ export async function getProfile() {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
+  if (!isSupabaseConfigured) return FALLBACK_PROFILE;
   return single<Profile>("profile");
 }
 
@@ -47,6 +49,7 @@ export async function getSocialLinks() {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
+  if (!isSupabaseConfigured) return FALLBACK_SOCIALS;
   return list<SocialLink>("social_links");
 }
 
@@ -61,6 +64,7 @@ export async function getSkills() {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
+  if (!isSupabaseConfigured) return FALLBACK_SKILLS;
   return list<Skill>("skills");
 }
 
