@@ -11,7 +11,7 @@ const period = (e: Experience) => `${fmt(e.start_date)} – ${e.end_date ? fmt(e
 function ExperienceCard({ exp, index, total }: { exp: Experience; index: number; total: number }) {
   const image = exp.images[0];
   return (
-    <article className="relative grid h-full w-full overflow-hidden rounded-[22px] bg-paper text-ink md:w-[min(78vw,1040px)] md:grid-cols-[1.15fr_1fr]">
+    <article className="relative grid h-full w-full overflow-hidden bg-paper text-ink md:w-[min(78vw,1040px)] md:grid-cols-[1.15fr_1fr]">
       <div className="flex min-h-0 flex-col gap-5 p-6 md:p-9 [@media(min-width:768px)_and_(max-height:760px)]:gap-3 [@media(min-width:768px)_and_(max-height:760px)]:p-6">
         <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-ink-muted">
           <span>{period(exp)}</span>
