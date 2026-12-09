@@ -34,52 +34,51 @@ export default async function Home() {
 
   return (
     <main className="flex-1 overflow-x-clip bg-paper">
-      {/* ── Hero ── */}
-      <section className="relative min-h-[max(100svh,640px)] max-h-[1000px] overflow-hidden px-5 pt-6 pb-10 md:px-10 flex flex-col">
+      {/* ── Hero: sized to fit one screen ── */}
+      <section className="relative min-h-svh px-5 pt-5 pb-8 md:px-10 md:pb-10 flex flex-col">
         <header className="flex items-center justify-between">
-          <span className="display text-xl md:text-2xl">Kens<span className="text-ember">Lab</span></span>
-          <span className="rounded-full bg-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-paper">Menu ●</span>
+          <span className="display text-lg md:text-xl">Kens<span className="text-ember">Lab</span></span>
+          <span className="rounded-full bg-ink px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-paper">Menu ●</span>
         </header>
 
-        <div className="relative mt-auto">
-          <p className="font-serif italic text-4xl md:text-6xl text-ink">Hi, I&apos;m</p>
-          <h1 className="display text-[9.7vw] text-ink -ml-[0.04em]">
-            {name}<span className="text-ember">.</span>
-          </h1>
-
+        <div className="flex-1 grid gap-6 pt-6 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
           {/* Portrait card */}
-          <div className="absolute right-0 bottom-[calc(100%-2vw)] md:bottom-[calc(100%-1vw)] w-[38vw] max-w-[340px] aspect-[3/4] rotate-[3deg] overflow-hidden rounded-[28px] bg-ink shadow-[12px_12px_0_0_var(--color-ember)]">
-            <Image src={profile?.avatar_url || "/images/profile-portrait.webp"} alt={profile?.full_name || "Kenechukwu Obaji"} fill sizes="340px" className="object-cover" priority />
-            <span className="absolute left-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-              <span className="size-2 rounded-full bg-ember" /> {profile?.availability || "Available for work"}
+          <div className="order-first md:order-last justify-self-end relative h-[34svh] md:h-[min(58svh,460px)] aspect-[3/4] rotate-[3deg] overflow-hidden rounded-[22px] bg-ink shadow-[8px_8px_0_0_var(--color-ember)] md:mb-4">
+            <Image src={profile?.avatar_url || "/images/profile-portrait.webp"} alt={profile?.full_name || "Kenechukwu Obaji"} fill sizes="(min-width: 768px) 345px, 200px" className="object-cover" priority />
+            <span className="absolute left-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
+              <span className="size-1.5 rounded-full bg-ember" /> {profile?.availability || "Available for work"}
             </span>
           </div>
-        </div>
 
-        <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <p className="display text-2xl md:text-4xl text-ink/90 [font-stretch:110%]">
-            {role}<span className="ml-1 inline-block w-[0.5em] h-[0.9em] translate-y-[0.08em] bg-ember animate-pulse" />
-          </p>
-          <div className="flex gap-3">
-            <a href="#work" className="rounded-full bg-ember px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-ink hover:bg-ink hover:text-paper transition">See my work</a>
-            <a href="#contact" className="rounded-full border-2 border-ink px-7 py-4 text-sm font-bold uppercase tracking-[0.14em] text-ink hover:bg-ink hover:text-paper transition">Hire me</a>
+          <div className="flex flex-col justify-end">
+            <p className="font-serif italic text-3xl md:text-[clamp(2rem,6svh,3.5rem)] leading-none text-ink">Hi, I&apos;m</p>
+            <h1 className="display mt-2 text-[8.4vw] md:text-[clamp(3rem,min(5.8vw,13svh),7rem)] text-ink -ml-[0.04em]">
+              {name}<span className="text-ember">.</span>
+            </h1>
+            <p className="display mt-4 text-lg md:text-[clamp(1.1rem,2vw,1.75rem)] text-ink/90 [font-stretch:110%] leading-tight">
+              {role}<span className="ml-1 inline-block w-[0.5em] h-[0.9em] translate-y-[0.08em] bg-ember animate-pulse" />
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#work" className="rounded-full bg-ember px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-ink hover:bg-ink hover:text-paper transition">See my work</a>
+              <a href="#contact" className="rounded-full border-2 border-ink px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-ink hover:bg-ink hover:text-paper transition">Hire me</a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ── Stack marquee ── */}
-      <div className="overflow-hidden bg-ember py-5 -rotate-1 scale-[1.02]">
+      <div className="overflow-hidden bg-ember py-3.5 -rotate-1 scale-[1.02]">
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
           {[...chips, ...chips].map((c, i) => (
-            <span key={i} className="display text-3xl md:text-5xl text-ink">{c} <span className="text-paper">✱</span></span>
+            <span key={i} className="display text-2xl md:text-4xl text-ink">{c} <span className="text-paper">✱</span></span>
           ))}
         </div>
       </div>
 
       {/* ── Intro statement ── */}
-      <section className="relative overflow-hidden bg-ink px-5 py-28 md:px-10 md:py-40">
-        <span aria-hidden className="display pointer-events-none absolute -bottom-[2vw] left-0 text-[22vw] text-paper/[0.04]">About</span>
-        <p className="relative max-w-6xl font-display font-extrabold text-4xl md:text-7xl leading-[1.02] tracking-tight text-paper">
+      <section className="relative overflow-hidden bg-ink px-5 py-20 md:px-10 md:py-28">
+        <span aria-hidden className="display pointer-events-none absolute -bottom-[2vw] left-0 text-[18vw] text-paper/[0.04]">About</span>
+        <p className="relative max-w-6xl font-display font-extrabold text-3xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-paper">
           <Highlighted text={intro} phrases={highlights} />
         </p>
       </section>
@@ -92,8 +91,8 @@ export default async function Home() {
           ["Ember", "#E8671A", "bg-ember text-ink"],
           ["Ember deep", "#C4530F", "bg-ember-deep text-paper"],
         ].map(([label, hex, cls]) => (
-          <div key={label} className={`${cls} p-8 h-48 flex flex-col justify-end border-t border-ink/10`}>
-            <span className="display text-3xl">{label}</span>
+          <div key={label} className={`${cls} p-6 h-36 flex flex-col justify-end border-t border-ink/10`}>
+            <span className="display text-2xl">{label}</span>
             <span className="font-mono text-sm opacity-70">{hex}</span>
           </div>
         ))}
