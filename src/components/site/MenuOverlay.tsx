@@ -41,11 +41,8 @@ export function MenuOverlay({ contact, onNavigate }: { contact: MenuContact; onN
                   <Link
                     href={link.href}
                     onClick={onNavigate}
-                    className="group flex items-baseline gap-4 display text-[clamp(1.9rem,min(8vw,9.5svh),6.5rem)] leading-[0.95] text-paper transition-colors hover:text-ember"
+                    className="group flex items-baseline display text-[clamp(1.9rem,min(8vw,9.5svh),6.5rem)] leading-[0.95] text-paper transition-colors hover:text-ember"
                   >
-                    <span className="hidden md:inline font-mono text-xs tracking-normal text-ash normal-case [font-stretch:100%] font-normal translate-y-[-0.6em] w-6">
-                      0{i + 1}
-                    </span>
                     <span className="transition-transform duration-300 group-hover:translate-x-3">{link.label}</span>
                   </Link>
                 </motion.div>
