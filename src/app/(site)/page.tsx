@@ -1,14 +1,15 @@
-import { getExperiences, getProfile, getSkills, getSocialLinks, getStats } from "@/lib/content";
+import { getExperiences, getProfile, getProjects, getSkills, getSocialLinks, getStats } from "@/lib/content";
 import { FALLBACK_PROFILE } from "@/lib/fallback";
 import { ExperienceSlider } from "@/components/site/ExperienceSlider";
 import { Hero } from "@/components/site/Hero";
+import { SelectedProjects } from "@/components/site/SelectedProjects";
 import { IntroReveal } from "@/components/site/IntroReveal";
 import { StatsRow } from "@/components/site/StatsRow";
 import { TechStack } from "@/components/site/TechStack";
 
 export default async function Home() {
-  const [profile, skills, socials, stats, experiences] = await Promise.all([
-    getProfile(), getSkills(), getSocialLinks(), getStats(), getExperiences(),
+  const [profile, skills, socials, stats, experiences, featured] = await Promise.all([
+    getProfile(), getSkills(), getSocialLinks(), getStats(), getExperiences(), getProjects({ featuredOnly: true }),
   ]);
   const p = profile ?? FALLBACK_PROFILE;
   const name = p.full_name.split(" ")[0] || "Kenechukwu";
@@ -51,6 +52,7 @@ export default async function Home() {
         </div>
       </section>
       <ExperienceSlider experiences={experiences} />
+      <SelectedProjects projects={featured} />
     </main>
   );
 }

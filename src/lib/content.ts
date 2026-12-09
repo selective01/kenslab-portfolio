@@ -2,7 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
-import { FALLBACK_PROFILE, FALLBACK_SKILLS, FALLBACK_SOCIALS, FALLBACK_STATS, FALLBACK_EXPERIENCES } from "@/lib/fallback";
+import { FALLBACK_PROFILE, FALLBACK_SKILLS, FALLBACK_SOCIALS, FALLBACK_STATS, FALLBACK_EXPERIENCES, FALLBACK_PROJECTS } from "@/lib/fallback";
 import type {
   Experience, Faq, Profile, Project, Service, SiteSettings, Skill, SocialLink, Stat, Testimonial,
 } from "@/types/content";
@@ -81,6 +81,7 @@ export async function getProjects(opts: { featuredOnly?: boolean } = {}) {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
+  if (!isSupabaseConfigured) return FALLBACK_PROJECTS.filter((p) => !opts.featuredOnly || p.featured);
   return list<Project>("projects", { published: true, featured: opts.featuredOnly });
 }
 
@@ -88,7 +89,7 @@ export async function getProject(slug: string) {
   "use cache";
   cacheTag(CONTENT_TAG);
   cacheLife("max");
-  if (!isSupabaseConfigured) return null;
+  if (!isSupabaseConfigured) return FALLBACK_PROJECTS.find((p) => p.slug === slug) ?? null;
   const { data } = await createPublicClient()
     .from("projects").select("*").eq("slug", slug).eq("published", true).maybeSingle();
   return (data as Project) ?? null;
