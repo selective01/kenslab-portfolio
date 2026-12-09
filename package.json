@@ -6,32 +6,26 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint"
   },
   "dependencies": {
-    "clsx": "2.1.1",
-    "eslint-config-next": "14.2.35",
-    "framer-motion": "11.3.19",
-    "gray-matter": "4.0.3",
-    "lucide-react": "0.414.0",
-    "next": "^14.2.35",
-    "next-mdx-remote": "^6.0.0",
-    "next-themes": "0.3.0",
-    "nodemailer": "^8.0.4",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "react-icons": "^5.6.0",
-    "tailwind-merge": "2.4.0"
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
+    "lenis": "^1.3.30",
+    "motion": "^15.0.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@types/node": "20.14.10",
-    "@types/nodemailer": "6.4.15",
-    "@types/react": "18.3.3",
-    "@types/react-dom": "18.3.0",
-    "autoprefixer": "10.4.19",
-    "eslint": "8.57.0",
-    "postcss": "8.4.39",
-    "tailwindcss": "3.4.1",
-    "typescript": "5.5.3"
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
   }
 }
