@@ -14,7 +14,6 @@
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -35,21 +34,4 @@ html {
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-ember disabled:opacity-60;
   }
-}
-
-/* Heavy, extra-wide display type for headlines */
-@utility display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-stretch: 125%;
-  letter-spacing: -0.035em;
-  line-height: 0.86;
-  text-transform: uppercase;
-}
-
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-@utility animate-marquee {
-  animation: marquee 28s linear infinite;
 }
