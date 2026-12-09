@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminSidebar } from "@/components/admin/AdminNav";
 import { adminContext, listMessages } from "@/lib/admin/data";
 import { NAV_GROUPS, getSection } from "@/lib/admin/sections";
 import { signOut } from "../actions";
@@ -22,21 +21,20 @@ async function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-paper md:grid md:grid-cols-[230px_1fr]">
-      <aside className="sticky top-0 z-20 flex flex-col gap-4 bg-ink p-4 text-paper md:h-dvh md:gap-8 md:overflow-y-auto md:p-6">
-        <div className="flex items-center justify-between md:block">
-          <Link href="/admin" className="display text-xl">KensLab<span className="text-ember">.</span></Link>
-          <a href="/" target="_blank" rel="noreferrer" className="text-xs text-paper/60 hover:text-ember md:mt-2 md:block">View site ↗</a>
-        </div>
-        <AdminNav groups={groups} />
-        <div className="mt-auto hidden text-xs text-paper/60 md:block">
-          <p className="truncate">{ctx.email}</p>
-          {!ctx.preview && (
-            <form action={signOut}>
-              <button className="mt-2 underline underline-offset-4 hover:text-ember">Sign out</button>
-            </form>
-          )}
-        </div>
-      </aside>
+      <AdminSidebar
+        groups={groups}
+        unread={unread}
+        footer={
+          <>
+            <p className="truncate">{ctx.email}</p>
+            {!ctx.preview && (
+              <form action={signOut}>
+                <button className="mt-2 underline underline-offset-4 hover:text-ember">Sign out</button>
+              </form>
+            )}
+          </>
+        }
+      />
       <main className="min-w-0 px-5 py-8 md:px-12 md:py-12">
         {ctx.preview && (
           <p className="mb-8 border border-ember/40 bg-ember/10 px-4 py-3 text-sm text-ink">
