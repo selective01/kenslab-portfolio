@@ -12,7 +12,7 @@ update public.profile set
   intro_highlights = array['production-ready web products','reliable backends','payment-ready systems'],  -- DRAFT
   bio              = 'Full-Stack Product Developer with 3+ years of experience building production-grade SaaS applications, fintech platforms, and AI-powered tools from architecture through deployment. Proficient in React, Next.js, TypeScript, Node.js, and PostgreSQL, with hands-on experience integrating OpenAI GPT-4, third-party payment APIs, affiliate postback pipelines, and license/access management systems.',
   location         = 'Nigeria (Remote)',
-  email            = 'kceeemmanuel01@gmail.com',
+  email            = 'kenslab.dev@gmail.com',
   phone            = '+234 913 714 5633',
   availability     = 'Available for freelance & full-time',
   is_available     = true,
@@ -33,7 +33,7 @@ insert into public.social_links (label, url, icon, sort) values
   ('LinkedIn',  'https://www.linkedin.com/in/kenechukwu-obaji-72b106269', 'linkedin', 2),
   ('WhatsApp',  'https://wa.me/2349137145633?text=Hi%20KensLab%2C%20I%20want%20to%20build%20a%20project', 'whatsapp', 3),
   ('Instagram', 'https://www.instagram.com/kceecollect01', 'instagram', 4),
-  ('Email',     'mailto:kceeemmanuel01@gmail.com', 'email', 5);
+  ('Email',     'mailto:kenslab.dev@gmail.com', 'email', 5);
 
 insert into public.stats (label, value, suffix, sort) values
   ('Projects shipped', 20, '+', 1),

@@ -12,7 +12,7 @@ export const FALLBACK_PROFILE: Profile = {
   intro_highlights: ["production-ready web products", "reliable backends", "payment-ready systems"],
   bio: "",
   location: "Nigeria (Remote)",
-  email: "kceeemmanuel01@gmail.com",
+  email: "kenslab.dev@gmail.com",
   phone: "",
   availability: "Available for work",
   is_available: true,

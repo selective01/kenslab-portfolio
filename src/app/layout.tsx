@@ -14,7 +14,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kenslab-portfolio.vercel.app";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://kenslab.dev";
   const settings = await getSiteSettings();
   // 1200×630 JPEG (~60 KB). Can be replaced from Admin → Settings → Share image.
   const shareImage = settings?.og_image_url
