@@ -49,8 +49,9 @@ function validate(section: Section, values: Record<string, unknown>): string | n
     const v = values[f.name];
     if (f.required && (v === null || v === "" || (Array.isArray(v) && !v.length))) return `${f.label} is required.`;
     if (f.type === "number" && v !== null && Number.isNaN(v)) return `${f.label} must be a number.`;
-    if (f.type === "url" && typeof v === "string" && v && !/^(https?:\/\/|mailto:|tel:|\/)/i.test(v)) {
-      return `${f.label} should start with https://`;
+    const isLink = f.type === "url" || f.type === "image" || f.type === "file";
+    if (isLink && typeof v === "string" && v && !/^(https?:\/\/|mailto:|tel:|\/)/i.test(v)) {
+      return `${f.label} should be a full link (https://…) or a site path starting with /.`;
     }
   }
   return null;

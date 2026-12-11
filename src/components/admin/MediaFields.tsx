@@ -73,7 +73,10 @@ export function ImageField({ name, value, folder, accept = "image/*", kind = "im
         }}
       />
       <input
-        type="url"
+        type="text"
+        inputMode="url"
+        spellCheck={false}
+        autoCapitalize="off"
         value={url}
         onChange={(e) => setUrl(e.target.value)}
         placeholder="…or paste a link"

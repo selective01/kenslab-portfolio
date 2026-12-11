@@ -51,7 +51,9 @@ function Input({ field, value, folder }: { field: Field; value: unknown; folder:
       return (
         <input
           {...common}
-          type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "email" ? "email" : field.type === "url" ? "url" : "text"}
+          type={field.type === "number" ? "number" : field.type === "date" ? "date" : field.type === "email" ? "email" : "text"}
+          inputMode={field.type === "url" ? "url" : undefined}
+          spellCheck={field.type === "url" ? false : undefined}
           step={field.type === "number" ? "any" : undefined}
           defaultValue={asText(field, value)}
           className="admin-input"
