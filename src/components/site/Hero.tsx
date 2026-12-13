@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "motion/react";
+import { ParticleColumn } from "./ParticleColumn";
 import { TypedRoles } from "./TypedRoles";
 
 type Props = {
@@ -22,9 +23,12 @@ export function Hero({ name, roles, location, availability, isAvailable, avatarU
 
   return (
     <section id="top" className="relative min-h-svh px-5 pt-20 pb-8 md:px-10 md:pb-10 flex flex-col">
+      {/* Rising 3D particle column behind the hero content */}
+      <ParticleColumn className="absolute -left-[6%] top-6 h-[58svh] w-[46%] md:inset-y-0 md:left-[38%] md:right-0 md:h-auto md:w-auto" />
+
       {/* Small details that fill the top-left */}
       <motion.div
-        className="hidden md:flex items-start gap-12 text-[11px] uppercase tracking-[0.18em] text-ink-muted"
+        className="relative z-10 hidden md:flex items-start gap-12 text-[11px] uppercase tracking-[0.18em] text-ink-muted"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.1 }}
@@ -45,7 +49,7 @@ export function Hero({ name, roles, location, availability, isAvailable, avatarU
         </ul>
       </motion.div>
 
-      <div className="flex-1 grid gap-6 pt-4 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
+      <div className="relative z-10 flex-1 grid gap-6 pt-4 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
         {/* Portrait card */}
         <motion.div
           className="order-first md:order-last justify-self-end relative h-[44svh] md:h-[min(58svh,460px)] aspect-[3/4] overflow-hidden rounded-[22px] bg-ink shadow-[8px_8px_0_0_var(--color-ember)] md:mb-4"
