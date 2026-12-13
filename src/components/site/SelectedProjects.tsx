@@ -12,7 +12,6 @@ export function SelectedProjects({ projects }: { projects: Project[] }) {
       <div className="relative mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
         <div>
           <p className="mb-3 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
             Things I&apos;ve built
           </p>
           <h2 className="display text-[clamp(2rem,min(4.5vw,8svh),3.75rem)] text-ink">
@@ -45,7 +44,6 @@ export function SelectedProjects({ projects }: { projects: Project[] }) {
 
               <Reveal from={i % 2 ? "left" : "right"} delay={0.12} className="flex flex-col gap-5">
                 <p className="flex items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-                  <span className="font-mono text-ember">{String(i + 1).padStart(2, "0")}</span>
                   {[p.category, p.year].filter(Boolean).join(" · ")}
                 </p>
                 <h3 className="display text-[clamp(1.6rem,3vw,2.6rem)] leading-[0.95] text-ink">

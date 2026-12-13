@@ -24,7 +24,6 @@ export function GithubActivity({ username, data }: { username: string; data: Con
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
         <div>
           <p className="mb-3 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
             GitHub activity
           </p>
           <h2 className="display text-[clamp(2rem,min(4.5vw,8svh),3.75rem)] text-ink">

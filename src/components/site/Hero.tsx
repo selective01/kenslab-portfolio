@@ -60,10 +60,6 @@ export function Hero({ name, roles, location, availability, isAvailable, avatarU
           <Image src={avatarUrl} alt={fullName} fill sizes="(min-width: 768px) 345px, 200px" className="object-cover" priority />
           {isAvailable && (
             <span className="absolute left-3 bottom-3 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
-              <span className="relative flex size-1.5">
-                <span className="absolute inset-0 rounded-full bg-ember animate-ping" />
-                <span className="relative size-1.5 rounded-full bg-ember" />
-              </span>
               {availability}
             </span>
           )}

@@ -16,7 +16,6 @@ export default async function ProjectsPage() {
       <header className="relative mb-12 md:mb-16">
         <span aria-hidden className="display pointer-events-none absolute -top-6 right-0 select-none text-[16vw] text-ink/[0.04]">Work</span>
         <p className="relative mb-3 text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-          <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
           {projects.length} projects
         </p>
         <h1 className="relative display text-[clamp(2.75rem,min(8vw,14svh),7rem)] text-ink">

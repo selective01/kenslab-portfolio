@@ -27,7 +27,6 @@ export async function ContactSection({ heading, email, location, availability, i
   return (
     <footer id="contact" className="relative overflow-hidden bg-ink px-5 pt-20 pb-8 text-paper md:px-10 md:pt-28">
       <p className="mb-6 text-[11px] uppercase tracking-[0.18em] text-ash">
-        <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
         Contact
       </p>
       <h2 className="display text-[clamp(2.6rem,min(9.5vw,17svh),10rem)] leading-[0.88]">

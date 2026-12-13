@@ -65,7 +65,6 @@ export default async function Home() {
       <section id="about" className="relative overflow-hidden bg-ink px-5 pt-20 pb-16 md:px-10 md:pt-28 md:pb-24">
         <span aria-hidden className="display pointer-events-none absolute top-[38%] -left-[1vw] text-[18vw] text-paper/[0.035] select-none">About</span>
         <p className="relative mb-8 text-[11px] uppercase tracking-[0.18em] text-ash">
-          <span className="mr-2 inline-block size-1.5 rounded-full bg-ember align-middle" />
           About me
         </p>
         <IntroReveal text={p.intro} highlights={p.intro_highlights} />

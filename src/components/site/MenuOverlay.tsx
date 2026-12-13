@@ -60,7 +60,7 @@ export function MenuOverlay({ contact, onNavigate }: { contact: MenuContact; onN
         >
           {contact.isAvailable && (
             <span className="inline-flex w-fit items-center gap-2 rounded-full bg-paper px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
-              <span className="size-1.5 rounded-full bg-ember" /> {contact.availability}
+              {contact.availability}
             </span>
           )}
           <div>
