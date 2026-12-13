@@ -193,11 +193,13 @@ function mount(THREE: Three, host: HTMLDivElement) {
   };
   if (!still) window.addEventListener("pointermove", onMove, { passive: true });
 
-  const frame = (T: number, grow: number) => {
-    tx += (px - tx) * 0.04;
-    ty += (py - ty) * 0.04;
-    group.rotation.y = Math.sin(T * 0.15) * 0.25 + tx * 0.35;
-    group.rotation.x = ty * 0.12;
+  const frame = (T: number, grow: number, dt = 1 / 60) => {
+    // Follow the pointer quickly (about a quarter of a second), the same on any refresh rate.
+    const k = 1 - Math.exp(-dt * 9);
+    tx += (px - tx) * k;
+    ty += (py - ty) * k;
+    group.rotation.y = Math.sin(T * 0.15) * 0.25 + tx * 0.5;
+    group.rotation.x = ty * 0.2;
     place(ps, balls, T, grow);
     place(ss, sparks, T, grow);
     renderer.render(scene, camera);
@@ -220,7 +222,7 @@ function mount(THREE: Three, host: HTMLDivElement) {
     last = now;
     T += dt;
     const grow = 1.02 * easeOutCubic(Math.min(T / 3.2, 1));
-    frame(T, grow);
+    frame(T, grow, dt);
     if (!shown) {
       canvas.style.opacity = "1";
       shown = true;
