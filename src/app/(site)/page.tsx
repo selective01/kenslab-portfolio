@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getSiteSettings, getExperiences, getProfile, getProjects, getSkills, getSocialLinks, getStats } from "@/lib/content";
 import { FALLBACK_PROFILE } from "@/lib/fallback";
 import { getContributions } from "@/lib/github";
@@ -8,6 +9,9 @@ import { SelectedProjects } from "@/components/site/SelectedProjects";
 import { IntroReveal } from "@/components/site/IntroReveal";
 import { StatsRow } from "@/components/site/StatsRow";
 import { TechStack } from "@/components/site/TechStack";
+import { SITE_URL } from "@/lib/site-url";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const [profile, skills, socials, stats, experiences, featured, settings] = await Promise.all([
@@ -19,9 +23,24 @@ export default async function Home() {
   const githubUser = settings?.github_username || githubFromSocials(socials.map((s) => s.url));
   const contributions = await getContributions(githubUser);
   const chips = skills.filter((s) => s.featured).map((s) => s.name);
+  // Tells search engines who this site is about, so a search for the name can find it.
+  const personLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: p.full_name,
+    jobTitle: p.role,
+    url: SITE_URL,
+    image: new URL(p.avatar_url || "/images/profile-portrait.webp", SITE_URL).toString(),
+    address: p.location ? { "@type": "PostalAddress", addressLocality: p.location } : undefined,
+    sameAs: socials.map((s) => s.url).filter((u) => /^https?:\/\//.test(u)),
+  };
 
   return (
     <main className="flex-1 overflow-x-clip bg-paper">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personLd).replace(/</g, "\\u003c") }}
+      />
       <Hero
         name={name}
         roles={roles}

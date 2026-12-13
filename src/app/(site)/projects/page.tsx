@@ -5,6 +5,7 @@ import { ProjectGrid } from "@/components/site/ProjectGrid";
 export const metadata: Metadata = {
   title: "All projects | KensLab",
   description: "Products, platforms and sites built by Kenechukwu Obaji, from fintech and AI to e-commerce.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage() {
