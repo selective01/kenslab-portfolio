@@ -46,10 +46,10 @@ function mount(THREE: Three, host: HTMLDivElement) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   const small = window.innerWidth < 768;
+  // Only truly constrained devices get a still frame. (iPhones report 4 CPU cores,
+  // so core count is not a useful signal; phones get fewer balls instead.)
   const lowEnd =
-    nav.connection?.saveData === true ||
-    (nav.deviceMemory !== undefined && nav.deviceMemory <= 2) ||
-    (small && (navigator.hardwareConcurrency || 8) <= 4);
+    nav.connection?.saveData === true || (nav.deviceMemory !== undefined && nav.deviceMemory <= 1);
   const still = reduceMotion || lowEnd;
 
   let renderer: InstanceType<Three["WebGLRenderer"]>;
@@ -81,8 +81,8 @@ function mount(THREE: Three, host: HTMLDivElement) {
   scene.add(group);
 
   // ── Particles ──
-  const COUNT = small ? 1000 : 2600;
-  const SPARKS = small ? 140 : 320;
+  const COUNT = small ? 800 : 2600;
+  const SPARKS = small ? 110 : 320;
   const ball = new THREE.IcosahedronGeometry(1, 2);
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.5, metalness: 0.08 });
   const balls = new THREE.InstancedMesh(ball, mat, COUNT);
